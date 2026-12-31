@@ -1,150 +1,379 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<title>VAL BENIE WIFI ZONE</title>
-<meta charset="UTF-8">
-<meta http-equiv="pragma" content="no-cache">
-<meta http-equiv="expires" content="-1">
-<meta name="theme-color" content="#0f6b4f">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css">
-<script src="config.js"></script>
-<script src="app.js"></script>
+  <meta charset="UTF-8">
+  <title>VAL BENIE WIFI ZONE · Connexion</title>
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Connectez-vous au Wi-Fi VAL BENIE WIFI ZONE. Internet simple, rapide et accessible.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </head>
-<body>
+<body class="page-login">
+  <div class="page-loader" id="page-loader" aria-hidden="true"></div>
 
 $(if chap-id)
-<form name="sendin" action="$(link-login-only)" method="post" style="display:none">
-  <input type="hidden" name="username">
-  <input type="hidden" name="password">
-  <input type="hidden" name="dst" value="$(link-orig)">
-  <input type="hidden" name="popup" value="true">
-</form>
-<script src="md5.js"></script>
-<script>
-  function doLogin() {
-    document.sendin.username.value = document.login.username.value;
-    document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
-    document.sendin.submit();
-    return false;
-  }
-</script>
+  <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+    <input type="hidden" name="username">
+    <input type="hidden" name="password">
+    <input type="hidden" name="dst" value="$(link-orig)">
+    <input type="hidden" name="popup" value="true">
+  </form>
+  <script src="md5.js"></script>
+  <script>
+    function doLogin() {
+      document.sendin.username.value = document.login.username.value;
+      document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+      document.sendin.submit();
+      return false;
+    }
+  </script>
 $(endif)
 
-<div class="topload" id="topload"></div>
-<header class="topbar">
-  <div class="mark"><svg class="wifi" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="s1" d="M9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/><path class="s2" d="M5 13l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/><path class="s3" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9z"/></svg></div>
-  <h1 class="brand-name" id="brand-name">VAL BENIE WIFI ZONE</h1>
-  <p class="brand-tag" id="brand-tag"></p>
-</header>
+  <!-- ==================== HEADER ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="$(link-login-only)" aria-label="VAL BENIE WIFI ZONE - Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.2" opacity="0.95"/>
+            <path d="M24 31.5a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z" fill="currentColor"/>
+            <path d="M17.2 27.2a9.6 9.6 0 0 1 13.6 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12.4 22.4a16.4 16.4 0 0 1 23.2 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+            <path d="M7.8 17.7a23 23 0 0 1 32.4 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name"><span class="js-brand-name">VAL BENIE <span class="accent">WIFI</span> ZONE</span></span>
+          <span class="brand-tag js-brand-signature">Connecte-toi. Profite.</span>
+        </span>
+      </a>
+    </div>
+  </header>
 
-<div class="wrap">
-
-  <section class="card rv login-hero" id="login-card">
-    <h2 class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg> Connexion</h2>
-    <p class="lead-text">Saisissez l'identifiant et le mot de passe inscrits sur votre ticket.</p>
-
-    $(if error)
-    <div class="alert" id="server-error"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><div>$(error)</div></div>
-    $(endif)
-
-    <form autocomplete="off" name="login" action="$(link-login-only)" method="post" onsubmit="return submitLogin()">
-      <input type="hidden" name="dst" value="$(link-orig)">
-      <input type="hidden" name="popup" value="true">
-
-      <label for="username">Identifiant</label>
-      <div class="field">
-        <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
-        <input class="input" id="username" name="username" type="text" value="$(username)" placeholder="Identifiant du ticket"
-               autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+  <!-- ==================== HERO ==================== -->
+  <section class="hero hero-login" aria-label="Connexion Wi-Fi">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-glow-2" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Portail Wi-Fi</p>
+        <h1 class="hero-title">
+          <span class="line">Connecte-toi.</span>
+          <span class="line hl">Profite.</span>
+        </h1>
+        <p class="hero-lead js-brand-slogan">Internet simple, rapide et accessible.</p>
+        <div class="hero-trust">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Rapide</span>
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5c0 5.25-3.4 7.9-8 10-4.6-2.1-8-4.75-8-10V6l8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Sécurisé</span>
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 19h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Multi-appareils</span>
+          </span>
+        </div>
       </div>
 
-      <label for="password">Mot de passe</label>
-      <div class="field">
-        <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span>
-        <input class="input" id="password" name="password" type="password" placeholder="Mot de passe du ticket"
-               autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
-        <button type="button" class="eye" id="eye" onclick="togglePass()" aria-label="Afficher le mot de passe"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></button>
+      <div class="hero-form-wrap" id="connexion">
+        <section class="connect-card connect-card-hero" aria-labelledby="login-title">
+          <div class="card-head">
+            <p class="card-eyebrow"><span class="dot" aria-hidden="true"></span>Accès Wi-Fi</p>
+            <h2 class="card-title" id="login-title">Connexion par ticket</h2>
+            <p class="card-sub">Saisis les identifiants de ton ticket pour accéder à Internet.</p>
+          </div>
+
+          $(if error)
+          <div class="form-alert" id="login-error" role="alert" aria-live="assertive">
+            <span class="alert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5M12 15.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <strong>Connexion impossible.</strong>
+              <div id="server-error-msg">$(error)</div>
+            </div>
+          </div>
+          $(endif)
+
+          <form class="login-form" name="login" action="$(link-login-only)" method="post" onsubmit="return handleLogin(event)" autocomplete="on" novalidate>
+            <input type="hidden" name="dst" value="$(link-orig)">
+            <input type="hidden" name="popup" value="true">
+
+            <div class="field">
+              <label class="field-label" for="username">Identifiant</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M20 21a8 8 0 0 0-16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+                </span>
+                <input class="input" id="username" name="username" type="text" value="$(username)" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ton identifiant" required aria-required="true">
+              </div>
+              <p class="field-error" id="username-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="password">Mot de passe</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1" fill="currentColor"/></svg>
+                </span>
+                <input class="input has-toggle" id="password" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ton mot de passe" required aria-required="true">
+                <button class="toggle-pass" type="button" id="toggle-password" aria-label="Afficher le mot de passe" aria-pressed="false">
+                  <svg id="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="field-error" id="password-error" aria-live="polite"></p>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="btn-login">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5l7 7-7 7M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="btn-login-text">Se connecter</span>
+            </button>
+
+            <div class="form-meta">
+              <a class="link-soft" href="#tarifs" id="link-tarifs">
+                <span>Voir les forfaits</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:14px;height:14px"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <span class="ticket-note">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px"><path d="M15 5v2M15 11v2M15 17v2M5 9a2 2 0 1 0 0 6V7h14v2a2 2 0 1 0 0 6v2H5v-2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                Accès par ticket
+              </span>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INFOS / FORFAITS ==================== -->
+  <main class="main main-after-hero" id="infos">
+    <div class="main-inner">
+      <div class="info-layout">
+        <!-- Side panel: notices + tarifs + infos -->
+        <div class="side-panel">
+          <div class="info-card notice-card reveal reveal-delay-1" id="notices">
+            <p class="section-eyebrow" style="margin-bottom:12px">Information</p>
+            <h3 class="info-card-title" style="margin-bottom:12px">Avant de te connecter</h3>
+            <div class="notice" id="notices-list">
+              <p>Achetez votre ticket auprès du gérant, puis saisissez les identifiants inscrits dessus.</p>
+            </div>
+          </div>
+
+          <div class="info-card reveal reveal-delay-2" id="tarifs">
+            <p class="section-eyebrow" style="margin-bottom:10px">Forfaits</p>
+            <h3 class="info-card-title">Nos forfaits</h3>
+            <p class="info-card-sub">Choisis le forfait qui te convient.</p>
+            <div style="overflow-x:auto">
+              <table class="tariffs" aria-label="Liste des forfaits">
+                <thead>
+                  <tr>
+                    <th>Forfait</th>
+                    <th>Validité</th>
+                    <th style="text-align:right">Prix</th>
+                  </tr>
+                </thead>
+                <tbody id="plans"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="info-card reveal reveal-delay-3" id="info-card">
+            <p class="section-eyebrow" style="margin-bottom:10px">Assistance</p>
+            <h3 class="info-card-title">Besoin d'aide ?</h3>
+            <p class="info-card-sub">Contacte le point de vente pour obtenir un ticket ou de l'aide.</p>
+            <ul class="info-list" id="info-list"></ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <!-- ==================== AVANTAGES ==================== -->
+  <section class="benefits" aria-labelledby="benefits-title">
+    <div class="benefits-inner">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Pourquoi nous choisir</p>
+        <h2 class="section-title" id="benefits-title">Une connexion pensée pour toi.</h2>
       </div>
 
-      <button class="btn btn-primary" type="submit" id="submit-btn">Se connecter</button>
-      <p class="hint-small" id="form-hint"></p>
-    </form>
+      <div class="benefits-grid">
+        <article class="benefit reveal">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M13 10V3L4 14h7v7l9-11h-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3 class="benefit-title">Connexion rapide</h3>
+            <p class="benefit-text">Accède à Internet en quelques secondes avec ton ticket.</p>
+          </div>
+        </article>
+
+        <article class="benefit reveal reveal-delay-1">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5c0 5.25-3.4 7.9-8 10-4.6-2.1-8-4.75-8-10V6l8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3 class="benefit-title">Réseau sécurisé</h3>
+            <p class="benefit-text">Un accès par identifiants pour une utilisation personnelle.</p>
+          </div>
+        </article>
+
+        <article class="benefit reveal reveal-delay-2">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 19h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="17" y="9" width="4" height="8" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div>
+            <h3 class="benefit-title">Multi-appareils</h3>
+            <p class="benefit-text">Compatible avec téléphone, tablette et ordinateur.</p>
+          </div>
+        </article>
+
+        <article class="benefit reveal reveal-delay-3">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21a9 9 0 1 0-9-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 18v-2a2 2 0 0 1 2-2h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 17.5A4.5 4.5 0 0 1 12 14a4.5 4.5 0 0 1 4.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h3 class="benefit-title">Assistance</h3>
+            <p class="benefit-text">Un accompagnement local en cas de besoin.</p>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <div class="notice rv d1" id="notices">
-    <div class="head"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg> Informations</div>
-    <ul id="notices-list"></ul>
-  </div>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.2" opacity="0.95"/>
+            <path d="M24 31.5a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z" fill="currentColor"/>
+            <path d="M17.2 27.2a9.6 9.6 0 0 1 13.6 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12.4 22.4a16.4 16.4 0 0 1 23.2 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+            <path d="M7.8 17.7a23 23 0 0 1 32.4 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+        </span>
+        <span class="footer-name"><span class="js-brand-name">VAL BENIE <span class="accent">WIFI</span> ZONE</span></span>
+      </div>
+      <p class="footer-sig">Restez connecté, où que vous soyez !</p>
+      <div class="footer-bottom">
+        <p class="footer-meta">© <span class="js-year"></span> <span class="js-brand-name">VAL BENIE WIFI ZONE</span>. Tous droits réservés.</p>
+        <p class="footer-meta">Internet simple, rapide et accessible.</p>
+      </div>
+    </div>
+  </footer>
 
-  <section class="card rv d2" id="plans-card">
-    <h2 class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m1 9 2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg> Nos tarifs</h2>
-    <table class="tariffs">
-      <thead><tr><th>Forfait</th><th>Validité</th><th class="p">Prix</th></tr></thead>
-      <tbody id="plans"></tbody>
-    </table>
-  </section>
+  <script>
+    (function () {
+      VB.page("Connexion");
 
-  <section class="card rv d3" id="info-card">
-    <h2 class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> <span id="info-title">Infos pratiques</span></h2>
-    <ul class="info-list" id="info-list"></ul>
-  </section>
+      var form = document.login;
+      var user = document.getElementById('username');
+      var pass = document.getElementById('password');
+      var btn = document.getElementById('btn-login');
+      var btnText = document.getElementById('btn-login-text');
+      var toggle = document.getElementById('toggle-password');
+      var eyeIcon = document.getElementById('eye-icon');
+      var userErr = document.getElementById('username-error');
+      var passErr = document.getElementById('password-error');
+      var loader = document.getElementById('page-loader');
 
-  <footer class="foot">&copy; <span id="foot-year"></span> <span class="js-name">VAL BENIE WIFI ZONE</span></footer>
-</div>
+      var EYE_OPEN = '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"/>';
+      var EYE_CLOSED = '<path d="M3 3l18 18M10.7 6.3A11.5 11.5 0 0 1 12 6c6.5 0 10 6 10 6a15.6 15.6 0 0 1-3.8 4.4M9.5 9.6A2.7 2.7 0 0 0 12 14.7c.8 0 1.5-.3 2-.8M6.2 6.3C2.8 8.2 2 12 2 12s3.5 6 10 6c1.8 0 3.4-.5 4.8-1.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 
-<script>
-  VB.page("Connexion");
+      if (toggle && pass) {
+        toggle.addEventListener('click', function () {
+          var show = pass.type === 'password';
+          pass.type = show ? 'text' : 'password';
+          toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
+          toggle.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+          if (eyeIcon) eyeIcon.innerHTML = show ? EYE_CLOSED : EYE_OPEN;
+          if (show) VB.addClass(toggle, 'is-toggled'); else VB.delClass(toggle, 'is-toggled');
+          try { pass.focus({ preventScroll: true }); } catch (e) { pass.focus(); }
+        });
+      }
 
-  var username = document.getElementById("username");
-  var password = document.getElementById("password");
-  var hintEl = document.getElementById("form-hint");
-  var EYE_ON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
-  var EYE_OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
+      function setErr(el, msg) { if (el) el.textContent = msg || ''; }
+      function clearErrs() {
+        setErr(userErr, ''); setErr(passErr, '');
+        if (user) VB.delClass(user, 'input-error');
+        if (pass) VB.delClass(pass, 'input-error');
+      }
+      function markError(input, errEl, msg) {
+        setErr(errEl, msg);
+        if (input) { VB.addClass(input, 'input-error'); try { input.focus({preventScroll:true}); } catch(e){ input.focus(); } }
+      }
+      // clear error on input
+      if (user) user.addEventListener('input', function(){ setErr(userErr,''); VB.delClass(user,'input-error'); });
+      if (pass) pass.addEventListener('input', function(){ setErr(passErr,''); VB.delClass(pass,'input-error'); });
 
-  function togglePass() {
-    var show = password.type === "password";
-    password.type = show ? "text" : "password";
-    document.getElementById("eye").innerHTML = show ? EYE_OFF : EYE_ON;
-    password.focus();
-  }
+      function setLoading(on) {
+        if (!btn) return;
+        btn.disabled = !!on;
+        if (on) {
+          VB.addClass(btn, 'is-loading');
+          btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span>Connexion...</span>';
+          if (loader) VB.addClass(loader, 'is-active');
+        } else {
+          VB.delClass(btn, 'is-loading');
+          btn.innerHTML = '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5l7 7-7 7M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="btn-login-text">Se connecter</span>';
+          if (loader) VB.delClass(loader, 'is-active');
+          btnText = document.getElementById('btn-login-text');
+        }
+      }
 
-  function flag(el, msg) {
-    el.className = "input";
-    void el.offsetWidth;
-    el.className = "input bad";
-    hintEl.innerHTML = msg;
-    el.focus();
-    setTimeout(function () { el.className = "input"; }, 1800);
-  }
+      window.handleLogin = function (e) {
+        clearErrs();
+        var u = user ? user.value.replace(/^\s+|\s+$/g, '') : '';
+        var p = pass ? pass.value : '';
+        if (user) user.value = u;
 
-  function submitLogin() {
-    username.value = username.value.replace(/^\s+|\s+$/g, "");
-    if (!username.value) { flag(username, "Saisissez l'identifiant du ticket."); return false; }
-    if (!password.value) { flag(password, "Saisissez le mot de passe du ticket."); return false; }
-    hintEl.innerHTML = "";
-    var btn = document.getElementById("submit-btn");
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spin"></span> Connexion en cours...';
-    VB.addClass(document.getElementById("topload"), "on");
-    if (typeof doLogin === "function") return doLogin();
-    return true;
-  }
+        if (!u) {
+          markError(user, userErr, "Veuillez saisir votre identifiant.");
+          return false;
+        }
+        if (!p) {
+          markError(pass, passErr, "Veuillez saisir votre mot de passe.");
+          return false;
+        }
 
-  // Erreur renvoyée par le routeur : la carte tremble pour attirer l'attention
-  if (document.getElementById("server-error")) {
-    setTimeout(function () { VB.addClass(document.getElementById("login-card"), "shake"); }, 450);
-  }
+        setLoading(true);
 
-  // Réinitialise le bouton si l'utilisateur revient en arrière
-  window.onpageshow = function () {
-    var btn = document.getElementById("submit-btn");
-    if (btn.disabled) { btn.disabled = false; btn.innerHTML = "Se connecter"; }
-    VB.delClass(document.getElementById("topload"), "on");
-  };
+        // CHAP MikroTik : doLogin() est défini par le bloc $(if chap-id)
+        if (typeof doLogin === 'function') {
+          try {
+            return doLogin();
+          } catch (err) {
+            setLoading(false);
+            setErr(passErr, "Une erreur est survenue. Réessaie.");
+            return false;
+          }
+        }
+        // Fallback : soumission normale (plain HTTP PAP/POST)
+        return true;
+      };
 
-  if (username.value) password.focus(); else username.focus();
-</script>
+      // Reset state when returning via back/forward cache
+      window.addEventListener('pageshow', function () { setLoading(false); clearErrs(); });
+
+      // focus
+      if (user && !user.value) {
+        try { user.focus({ preventScroll: true }); } catch (e) {}
+      } else if (pass) {
+        try { pass.focus({ preventScroll: true }); } catch (e) {}
+      }
+    })();
+  </script>
 </body>
 </html>

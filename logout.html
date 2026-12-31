@@ -1,68 +1,105 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<title>VAL BENIE WIFI ZONE</title>
-<meta charset="UTF-8">
-<meta http-equiv="pragma" content="no-cache">
-<meta http-equiv="expires" content="-1">
-<meta name="theme-color" content="#0f6b4f">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css">
-<script src="config.js"></script>
-<script src="app.js"></script>
-<script>
-  function openLogin() {
-    if (window.name != 'hotspot_logout') return true;
-    open('$(link-login)', '_blank', '');
-    window.close();
-    return false;
-  }
-</script>
+  <meta charset="UTF-8">
+  <title>VAL BENIE WIFI ZONE · Déconnexion</title>
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function openLogin() {
+      if (window.name != 'hotspot_logout') return true;
+      open('$(link-login)', '_blank', '');
+      window.close();
+      return false;
+    }
+  </script>
 </head>
 <body>
-<div class="topload" id="topload"></div>
-<header class="topbar">
-  <div class="mark"><svg class="wifi" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="s1" d="M9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/><path class="s2" d="M5 13l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/><path class="s3" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9z"/></svg></div>
-  <h1 class="brand-name" id="brand-name">VAL BENIE WIFI ZONE</h1>
-  <p class="brand-tag" id="brand-tag"></p>
-</header>
-<div class="wrap">
-  <section class="card rv">
-    <div class="state">
-      <div class="badge neutral bye"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m17 7-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg></div>
-      <h2>À bientôt&nbsp;!</h2>
-      <p>Vous êtes déconnecté de <span class="js-name">VAL BENIE WIFI ZONE</span>.</p>
+  <div class="page-loader" id="page-loader" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="$(link-login)" aria-label="VAL BENIE WIFI ZONE">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.2" opacity="0.95"/>
+            <path d="M24 31.5a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z" fill="currentColor"/>
+            <path d="M17.2 27.2a9.6 9.6 0 0 1 13.6 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12.4 22.4a16.4 16.4 0 0 1 23.2 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+            <path d="M7.8 17.7a23 23 0 0 1 32.4 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name"><span class="js-brand-name">VAL BENIE <span class="accent">WIFI</span> ZONE</span></span>
+          <span class="brand-tag js-brand-signature">Connecte-toi. Profite.</span>
+        </span>
+      </a>
     </div>
+  </header>
 
-    $(if session-time-left)
-    <div class="callout"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div>Votre ticket est encore valable : il vous reste <b data-dur="1">$(session-time-left)</b>. Reconnectez-vous quand vous voulez.</div></div>
-    $(endif)
+  <div class="page-wrap">
+    <main class="page-main">
+      <div class="page-inner">
+        <section class="status-card">
+          <div class="status-head">
+            <div class="status-icon is-neutral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="section-eyebrow" style="justify-content:center;margin-bottom:10px">Déconnexion</p>
+            <h1 class="status-title">Vous êtes déconnecté.</h1>
+            <p class="status-lead">Merci d'avoir utilisé <span class="js-brand-name">VAL BENIE WIFI ZONE</span>.</p>
+          </div>
 
-    <table class="kv rv d1">
-      <tr><td>Ticket</td><td>$(username)</td></tr>
-      $(if remain-bytes-total)
-      <tr class="hl"><td>Données restantes</td><td data-bytes="$(remain-bytes-total-nice)">$(remain-bytes-total-nice)</td></tr>
-      $(endif)
-      <tr><td>Durée de la session</td><td data-dur="1">$(uptime)</td></tr>
-      <tr><td>Téléchargé</td><td data-bytes="$(bytes-out-nice)">$(bytes-out-nice)</td></tr>
-      <tr><td>Envoyé</td><td data-bytes="$(bytes-in-nice)">$(bytes-in-nice)</td></tr>
-    </table>
+          $(if session-time-left)
+          <div class="notice-light">
+            <strong>Ticket encore valable.</strong> Il te reste <span data-dur="1">$(session-time-left)</span>. Tu peux te reconnecter quand tu veux.
+          </div>
+          $(endif)
 
-    <form action="$(link-login)" name="login" onsubmit="return openLogin()">
-      <button class="btn btn-primary rv d2" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg> Se reconnecter</button>
-    </form>
-  </section>
+          <table class="kv" aria-label="Résumé de session">
+            <tbody>
+              <tr><td>Utilisateur</td><td>$(username)</td></tr>
+              <tr><td>Adresse IP</td><td>$(ip)</td></tr>
+              <tr><td>Adresse MAC</td><td>$(mac)</td></tr>
+              <tr><td>Octets envoyés / reçus</td><td>$(bytes-in-nice) / $(bytes-out-nice)</td></tr>
+              <tr><td>Durée de session</td><td data-dur="1">$(uptime)</td></tr>
+$(if remain-bytes-total)
+              <tr><td>Données restantes</td><td data-bytes="$(remain-bytes-total-nice)">$(remain-bytes-total-nice)</td></tr>
+$(endif)
+$(if session-time-left)
+              <tr><td>Temps restant</td><td data-dur="1">$(session-time-left)</td></tr>
+$(endif)
+            </tbody>
+          </table>
 
-  <section class="card rv d3" id="info-card">
-    <h2 class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> <span id="info-title">Infos pratiques</span></h2>
-    <ul class="info-list" id="info-list"></ul>
-  </section>
+          <div class="session-actions">
+            <form action="$(link-login)" name="login" onSubmit="return openLogin()">
+              <button class="btn btn-primary btn-block" type="submit">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17 15 12 10 7M15 12H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Se reconnecter</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
 
-  <footer class="foot">&copy; <span id="foot-year"></span> <span class="js-name">VAL BENIE WIFI ZONE</span></footer>
-</div>
-<script>
-  VB.page("Déconnecté");
-</script>
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-bottom" style="border-top:0;padding-top:0">
+          <p class="footer-meta">© <span class="js-year"></span> <span class="js-brand-name">VAL BENIE WIFI ZONE</span></p>
+          <p class="footer-meta">Restez connecté, où que vous soyez !</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>VB.page("Déconnexion");</script>
 </body>
 </html>
