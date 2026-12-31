@@ -1,0 +1,6 @@
+/* Configuration VAL BENIE WIFI ZONE. Tarifs et coordonnées à valider. */
+var CONFIG = {
+ nom:"VAL BENIE WIFI ZONE", slogan:"Une connexion simple, rapide et fiable", devise:"FCFA",
+ tarifs:[], annonces:["Achetez votre ticket auprès du gérant, puis saisissez les identifiants inscrits dessus."],
+ pointVente:"", telephones:[], whatsapp:"", horaires:""
+};
